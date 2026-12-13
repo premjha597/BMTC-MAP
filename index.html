@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Namma Bus Map — Bengaluru BMTC routes, stops and buses</title>
+  <meta name="description" content="Interactive map of every BMTC bus route and stop in Bengaluru, with scheduled bus positions.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panel">
+    <header>
+      <h1>Namma Bus Map</h1>
+      <p class="sub">Every BMTC route and stop in Bengaluru</p>
+    </header>
+
+    <div class="clock">
+      <div>
+        <span id="clock-time">--:--</span>
+        <span id="clock-label">IST, now</span>
+      </div>
+      <div class="stat"><b id="bus-count">0</b> buses on the road</div>
+    </div>
+
+    <label class="time-row">
+      <input type="range" id="time-slider" min="0" max="1439" step="1">
+      <button id="now-btn" type="button">Now</button>
+    </label>
+
+    <input id="search" type="search" placeholder="Search a route (500-D) or stop (Silk Board)" autocomplete="off">
+
+    <div id="filters"></div>
+
+    <div id="results"></div>
+
+    <div id="detail" hidden></div>
+
+    <footer>
+      Bus positions are estimated from the timetable, not live GPS.<br>
+      Data: <a href="https://github.com/Vonter/bmtc-gtfs" target="_blank" rel="noopener">Vonter/bmtc-gtfs</a> (ODbL), from Namma BMTC.
+      Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>.
+    </footer>
+  </aside>
+
+  <button id="panel-toggle" type="button" aria-label="Show or hide panel">☰</button>
+  <main id="map"></main>
+  <div id="loading">Loading 8,000+ routes…</div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
