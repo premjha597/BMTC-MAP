@@ -80,3 +80,6 @@ footer a { color: var(--muted); }
   #panel.hidden { transform: translateY(calc(100% - 56px)); }
   #panel-toggle { display: block; position: fixed; top: 12px; right: 12px; z-index: 600; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 18px; }
 }
+
+/* Dark map: invert the OpenStreetMap tiles */
+.dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
