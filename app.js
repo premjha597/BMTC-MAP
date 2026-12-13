@@ -17,10 +17,11 @@ const state = {
 
 // ---------- map ----------
 const map = L.map("map", { preferCanvas: true, zoomControl: true }).setView([12.9716, 77.5946], 12);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+// Free OpenStreetMap tiles, made dark with a CSS filter (.dark-tiles in style.css).
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
-  subdomains: "abcd",
-  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
+  className: "dark-tiles",
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 
 const renderer = L.canvas({ padding: 0.3 });
